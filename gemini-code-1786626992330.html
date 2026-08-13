@@ -1,0 +1,879 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Umar Farouk Abass Yikinsah Zindajua | Portfolio</title>
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Poppins:wght@600;700&display=swap" rel="stylesheet">
+    
+    <style>
+        /* ==========================================
+           BRAND COLOR PALETTE & CSS VARIABLES
+           70% Light/White | 20% Blue & Green | 10% Yellow
+           ========================================== */
+        :root {
+            --primary-green: #2ECC71;    /* Emerald Green - Accents & CTAs */
+            --primary-blue: #0074D9;     /* Deep Ocean Blue - Links, Headers, Highlights */
+            --accent-yellow: #F1C40F;    /* Bright Insight Yellow - Emphasis Sparingly */
+            --neutral-white: #FFFFFF;    /* Pure White - 70% Main Backgrounds */
+            --neutral-bg: #F8FAFC;       /* Light Grey Card Accent */
+            --neutral-dark: #2C3E50;     /* Slate Grey - Text & Dark Cards */
+            --border-color: #E2E8F0;
+            --shadow: 0 4px 14px rgba(0, 0, 0, 0.06);
+        }
+
+        /* Base Reset */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Inter', sans-serif;
+            color: var(--neutral-dark);
+            background-color: var(--neutral-bg);
+            line-height: 1.75;
+        }
+
+        h1, h2, h3, h4 {
+            font-family: 'Poppins', sans-serif;
+            color: var(--neutral-dark);
+        }
+
+        a {
+            text-decoration: none;
+            color: var(--primary-blue);
+            transition: all 0.3s ease;
+        }
+
+        a:hover {
+            color: var(--primary-green);
+        }
+
+        img {
+            max-width: 100%;
+            height: auto;
+            border-radius: 8px;
+            display: block;
+        }
+
+        .container {
+            max-width: 1140px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+
+        /* NAVIGATION */
+        header {
+            background-color: var(--neutral-white);
+            box-shadow: 0 2px 10px rgba(0,0,0,0.05);
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+        }
+
+        .navbar {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 18px 0;
+        }
+
+        .logo {
+            font-size: 1.25rem;
+            font-weight: 700;
+            color: var(--primary-blue);
+            letter-spacing: -0.5px;
+        }
+
+        .logo span {
+            color: var(--primary-green);
+        }
+
+        .nav-links {
+            display: flex;
+            list-style: none;
+            gap: 16px;
+        }
+
+        .nav-links li a {
+            font-weight: 500;
+            font-size: 0.95rem;
+            color: var(--neutral-dark);
+            padding: 8px 12px;
+            border-radius: 6px;
+            cursor: pointer;
+        }
+
+        .nav-links li a.active, .nav-links li a:hover {
+            color: var(--primary-blue);
+            background-color: rgba(0, 116, 217, 0.08);
+        }
+
+        /* BUTTONS & BADGES */
+        .btn {
+            display: inline-block;
+            padding: 12px 24px;
+            font-weight: 600;
+            border-radius: 6px;
+            transition: all 0.3s ease;
+            cursor: pointer;
+            border: none;
+        }
+
+        .btn-primary {
+            background-color: var(--primary-green);
+            color: var(--neutral-white);
+        }
+
+        .btn-primary:hover {
+            background-color: #27ae60;
+            color: var(--neutral-white);
+        }
+
+        .btn-secondary {
+            background-color: transparent;
+            color: var(--primary-blue);
+            border: 2px solid var(--primary-blue);
+        }
+
+        .btn-secondary:hover {
+            background-color: var(--primary-blue);
+            color: var(--neutral-white);
+        }
+
+        .badge-yellow {
+            background-color: rgba(241, 196, 15, 0.25);
+            color: #b7950b;
+            padding: 4px 12px;
+            border-radius: 20px;
+            font-size: 0.85rem;
+            font-weight: 600;
+            display: inline-block;
+            margin-bottom: 12px;
+        }
+
+        .badge-blue {
+            background-color: rgba(0, 116, 217, 0.1);
+            color: var(--primary-blue);
+            padding: 4px 10px;
+            border-radius: 4px;
+            font-size: 0.8rem;
+            font-weight: 600;
+            display: inline-block;
+            margin-bottom: 8px;
+        }
+
+        /* TAB CONTROLS */
+        .page-tab {
+            display: none;
+            padding: 40px 0;
+            animation: fadeIn 0.4s ease-in-out;
+        }
+
+        .page-tab.active-tab {
+            display: block;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(8px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        /* HERO SECTION */
+        .hero {
+            background: var(--neutral-white);
+            border-radius: 12px;
+            padding: 40px;
+            box-shadow: var(--shadow);
+            border-left: 6px solid var(--primary-blue);
+            margin-bottom: 40px;
+            display: flex;
+            align-items: center;
+            gap: 40px;
+        }
+
+        .hero-text { flex: 1.2; }
+        .hero-image { flex: 0.8; }
+        .hero-image img {
+            width: 100%;
+            height: 340px;
+            object-fit: cover;
+            border-radius: 12px;
+            box-shadow: var(--shadow);
+        }
+
+        .hero h1 {
+            font-size: 2.2rem;
+            line-height: 1.25;
+            margin-bottom: 16px;
+        }
+
+        .hero p {
+            font-size: 1.05rem;
+            color: #5a6a7e;
+            margin-bottom: 24px;
+        }
+
+        .hero-btns {
+            display: flex;
+            gap: 16px;
+        }
+
+        /* GRID & CARDS */
+        .grid-2 {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 24px;
+        }
+
+        .card {
+            background: var(--neutral-white);
+            padding: 32px;
+            border-radius: 10px;
+            box-shadow: var(--shadow);
+            border: 1px solid var(--border-color);
+            margin-bottom: 24px;
+        }
+
+        .card-img {
+            width: 100%;
+            height: 200px;
+            object-fit: cover;
+            margin-bottom: 20px;
+            border-radius: 8px;
+        }
+
+        .card h3 {
+            color: var(--primary-blue);
+            margin-bottom: 12px;
+        }
+
+        .highlight-quote {
+            background: #FFFDF0;
+            border-left: 4px solid var(--accent-yellow);
+            padding: 20px;
+            margin: 20px 0;
+            border-radius: 0 8px 8px 0;
+        }
+
+        /* CASE STUDY SPECIFIC STYLES */
+        .cs-section {
+            margin-bottom: 16px;
+        }
+
+        .cs-title {
+            color: var(--primary-blue);
+            font-weight: 600;
+            font-size: 1rem;
+            margin-bottom: 4px;
+        }
+
+        .metric-box {
+            background: rgba(46, 204, 113, 0.1);
+            border-left: 4px solid var(--primary-green);
+            padding: 12px 16px;
+            margin: 10px 0;
+            border-radius: 0 6px 6px 0;
+        }
+
+        /* TABLE STYLES */
+        .table-responsive {
+            overflow-x: auto;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            margin: 20px 0;
+            background: var(--neutral-white);
+        }
+
+        table th, table td {
+            padding: 14px 18px;
+            border: 1px solid var(--border-color);
+            text-align: left;
+        }
+
+        table th {
+            background-color: var(--primary-blue);
+            color: var(--neutral-white);
+            font-weight: 600;
+        }
+
+        /* FOOTER */
+        footer {
+            background-color: var(--neutral-dark);
+            color: var(--neutral-white);
+            padding: 40px 0;
+            margin-top: 60px;
+        }
+
+        footer a {
+            color: var(--primary-green);
+            cursor: pointer;
+        }
+
+        .footer-flex {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        /* Responsive Design */
+        @media (max-width: 868px) {
+            .navbar { flex-direction: column; gap: 16px; }
+            .nav-links { flex-wrap: wrap; justify-content: center; }
+            .hero { flex-direction: column; text-align: center; padding: 30px 20px; }
+            .hero-btns { justify-content: center; }
+            .grid-2 { grid-template-columns: 1fr; }
+            .footer-flex { flex-direction: column; gap: 20px; text-align: center; }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- NAVBAR -->
+    <header>
+        <div class="container navbar">
+            <div class="logo">UMAR FAROUK <span>ABASS</span></div>
+            <ul class="nav-links">
+                <li><a onclick="showTab('home')" id="nav-home" class="active">Home</a></li>
+                <li><a onclick="showTab('about')" id="nav-about">About Me</a></li>
+                <li><a onclick="showTab('experience')" id="nav-experience">Work Experience</a></li>
+                <li><a onclick="showTab('case-studies')" id="nav-case-studies">Case Studies</a></li>
+                <li><a onclick="showTab('skills')" id="nav-skills">Certifications & Skills</a></li>
+                <li><a onclick="showTab('contact')" id="nav-contact">Contact</a></li>
+            </ul>
+        </div>
+    </header>
+
+    <div class="container">
+
+        <!-- ================= PAGE 1: HOME ================= -->
+        <section id="home" class="page-tab active-tab">
+            <div class="hero">
+                <div class="hero-text">
+                    <span class="badge-yellow">Open to Global Remote & Hybrid Roles</span>
+                    <h1>Umar Farouk Abass Yikinsah Zindajua</h1>
+                    <p style="font-weight: 600; color: var(--primary-blue); margin-bottom: 12px;">Operations Specialist | Remote Executive Assistant | Founder, UFAYZ Smart I.T. Solutions</p>
+                    <p>Accra & Kumasi, Ghana | Available for US, UK, European, African, and Global Time Zones</p>
+                    <p>I am a versatile operations manager, remote Executive/Virtual Assistant, certified Google Data Analytics Specialist, and founder of UFAYZ Smart I.T. Solutions. Driven by a human-centered approach, I combine operational efficiency, data integrity, and strategic communication to help international organizations, executives, and growing enterprises thrive.</p>
+                    <div class="hero-btns">
+                        <a onclick="showTab('contact')" class="btn btn-primary">Let's Collaborate</a>
+                        <a onclick="showTab('case-studies')" class="btn btn-secondary">Explore Case Studies</a>
+                    </div>
+                </div>
+                <div class="hero-image">
+                    <img src="https://images.unsplash.com/photo-1573496359142-b8d87734a5a2?auto=format&fit=crop&w=800&q=80" alt="Executive Remote Workspace">
+                </div>
+            </div>
+
+            <!-- Executive Summary Block -->
+            <div class="card">
+                <h2>Executive Summary</h2>
+                <p>With over six years of multi-disciplinary experience, I specialize in <strong>executive support, operational management, data transformation, and digital capacity building</strong>.</p>
+                <br>
+                <p>My core impact areas include:</p>
+                <ul style="padding-left: 20px; margin-top: 10px;">
+                    <li><strong>Executive & Virtual Assistance:</strong> Managing complex multi-country calendars, financial ledgers, cross-time-zone executive communications, and international CRM pipelines across North America, Europe, Africa, and Asia.</li>
+                    <li><strong>Founder & Solutions Partner (UFAYZ Smart I.T. Solutions):</strong> Leading an innovative tech and business support agency delivering systems setup, digital workflow automation, brand strategy, and IT capacity building for individuals, SMEs, and professionals.</li>
+                    <li><strong>Data Integrity & Systems Modernization:</strong> Transforming manual workflows into cloud electronic tracking systems at One-Time Educational Consult (OTEC) and enforcing strict data verification protocols at Legendary Foods Limited.</li>
+                </ul>
+            </div>
+
+            <h2 style="margin: 30px 0 20px 0; border-bottom: 2px solid var(--primary-blue); padding-bottom: 8px;">Core Pillars of Expertise</h2>
+            <div class="grid-2">
+                <div class="card">
+                    <img src="https://images.unsplash.com/photo-1522071820081-009f0129c71c?auto=format&fit=crop&w=600&q=80" alt="Executive Support" class="card-img">
+                    <h3>1. Executive Support & Global Client Relations</h3>
+                    <ul style="padding-left: 20px;">
+                        <li><strong>Time Zone & Calendar Coordination:</strong> Experienced in managing multi-country scheduling, executive communications, and cross-cultural alignment across global time zones.</li>
+                        <li><strong>International CRM Mastery:</strong> End-to-end management of client interaction platforms (leveraging tools like Dreamport) to handle inbound leads, voicemails, and lead conversions.</li>
+                        <li><strong>High-Touch Client Care:</strong> Trained through international agency workflows to resolve complex inquiries, manage demanding client pipelines, and maintain high satisfaction rates.</li>
+                    </ul>
+                </div>
+
+                <div class="card">
+                    <img src="https://images.unsplash.com/photo-1551288049-bebda4e38f71?auto=format&fit=crop&w=600&q=80" alt="Digital Workspaces & Finance" class="card-img">
+                    <h3>2. Digital Workspaces, Finance & IT Infrastructure</h3>
+                    <ul style="padding-left: 20px;">
+                        <li><strong>Core Workspace Tools:</strong> Advanced daily fluency in Google Workspace (Gmail, Calendar, Drive, Docs, Sheets, Meet) and Microsoft 365 (Outlook, Teams, Excel, Word, PowerPoint).</li>
+                        <li><strong>Financial Ledger Management:</strong> Proficient in <strong>QuickBooks Online (QBO) & Desktop</strong> for cloud invoicing, expense tracking, and basic financial ledger management.</li>
+                        <li><strong>Work Productivity Systems:</strong> Skilled with scheduling, automation, and project platforms including Calendly, Notion, and workspace boards.</li>
+                    </ul>
+                </div>
+
+                <div class="card">
+                    <img src="https://images.unsplash.com/photo-1460925895917-afdab827c52f?auto=format&fit=crop&w=600&q=80" alt="Data Analytics" class="card-img">
+                    <h3>3. Data Cleaning, System Structuring & Analytics</h3>
+                    <ul style="padding-left: 20px;">
+                        <li><strong>Data System Transformation (OTEC):</strong> Modernized paper-bound records into an electronic tracking system, establishing weekly monitoring and gap analysis that elevated customer service and contributed to regional recognition.</li>
+                        <li><strong>Data Verification (Legendary Foods):</strong> Enforced rigorous data cleaning and entry verification protocols to guarantee system-wide data accuracy across operations.</li>
+                        <li><strong>Analytics Credentials:</strong> Certified Google Data Analytics Specialist proficient in capturing, cleaning, transforming, visualizing (Tableau, SQL, R), and reporting operational data.</li>
+                    </ul>
+                </div>
+
+                <div class="card">
+                    <img src="https://images.unsplash.com/photo-1498050108023-c5249f4df085?auto=format&fit=crop&w=600&q=80" alt="Branding & Media" class="card-img">
+                    <h3>4. Business Support, Branding & Creative Media</h3>
+                    <ul style="padding-left: 20px;">
+                        <li><strong>Brand & Visual Strategy:</strong> Developing brand identity assets, marketing collateral, presentation designs, and promotional media for businesses and personal brands.</li>
+                        <li><strong>Digital Marketing & Content:</strong> Skilled in producing marketing ad videos, animated video content, and managing digital outreach using Canva and Mailchimp.</li>
+                        <li><strong>Hardware & Systems Advisory:</strong> Operating the <strong>UFAYZ Smart Tech Store</strong> (support arm) to source, set up, and deliver quality-tested hardware solutions paired with foundational technical onboarding.</li>
+                    </ul>
+                </div>
+            </div>
+
+            <!-- Featured Impact & Achievements Section -->
+            <div class="card" style="margin-top: 20px;">
+                <h2>Featured Impact & Achievements</h2>
+                <br>
+                <div style="margin-bottom: 20px;">
+                    <span class="badge-blue">Legendary Foods Limited (2023–2026)</span>
+                    <h4 style="color: var(--neutral-dark);">Executive & Branch Operations Management</h4>
+                    <p>Advanced from data entry to Senior Production & Operations Manager, overseeing branch establishment in Accra, team supervision, and complete IT tools onboarding.</p>
+                </div>
+                <div style="margin-bottom: 20px;">
+                    <span class="badge-blue">One-Time Educational Consult / OTEC (2014–2015, 2025)</span>
+                    <h4 style="color: var(--neutral-dark);">Digital Transformation & Strategic Consulting</h4>
+                    <p>Transformed paper data into a clean electronic monitoring system, enforcing weekly data quality standards that improved customer service and supported winning the <strong>Best Educational Consultancy (Ashanti Region)</strong> award in 2025.</p>
+                </div>
+                <div style="margin-bottom: 20px;">
+                    <span class="badge-blue">Dreamport Certification</span>
+                    <h4 style="color: var(--neutral-dark);">Global Client Operations & Lead Management</h4>
+                    <p>Directed international CRM pipelines, structured client communication across varied global time zones, and maintained strong conversion rates through strategic voice and messaging follow-ups.</p>
+                </div>
+                <div>
+                    <span class="badge-blue">UFAYZ Smart I.T. Solutions</span>
+                    <h4 style="color: var(--neutral-dark);">Enterprise Enablement & Tech Consulting</h4>
+                    <p>Built an impact-driven tech and business support brand delivering IT systems setup, brand identity creation, productivity coaching, and device support across Ghana.</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- ================= PAGE 2: ABOUT ME ================= -->
+        <section id="about" class="page-tab">
+            <div class="card">
+                <span class="badge-yellow">My Operating Philosophy</span>
+                <h2>Systems, Delegation & Operational Excellence</h2>
+                <div class="highlight-quote">
+                    <em>"Sustainable growth requires strong operational frameworks, clear communication, and empowering teams to execute with precision."</em>
+                </div>
+                <p>I operate at the intersection of <strong>business operations, data integrity, and tech enablement</strong>. Across my career—whether piloting regional production facilities, managing award-winning properties, or coordinating executive support across global time zones—my core focus has been constructing systems that streamline workflows and drive measurable results.</p>
+                <br>
+                <p>I bring a dual perspective to operational support: the discipline of a senior manager executing enterprise goals, and the systems mindset of a founder who understands resource allocation, workflow automation, and remote team coordination.</p>
+            </div>
+
+            <div class="card">
+                <h2>Career Highlights & Operational Journey</h2>
+                <br>
+                <h3>Operations Leadership & Project Execution</h3>
+                <p>My operational background is built on managing teams, logistics, and production pipelines under real-world pressure:</p>
+                <ul style="padding-left: 20px; margin: 10px 0 20px 0;">
+                    <li><strong>Legendary Foods Limited:</strong> As Operations Supervisor, I took on the responsibility of piloting and coordinating the major branch expansion project in Accra following initial setup phases. Collaborating closely with cross-functional teams at the main office, I directed day-to-day operations, supervised sales riders and product distribution, and led the recruitment, onboarding, and training of production and facility staff.</li>
+                    <li><strong>Rockville Place Limited:</strong> As Operations Manager, I supervised daily facility management, service quality, and staff performance, leading the property to win both the <strong>Ashanti Regional</strong> and <strong>National Best Apartment of the Year (2018)</strong> awards.</li>
+                </ul>
+
+                <h3>Data Integrity & Systems Transformation</h3>
+                <p>Data quality is fundamental to operational control. As a certified <strong>Google Data Analytics Specialist</strong>, I focus on building reliable tracking structures and maintaining data accuracy:</p>
+                <ul style="padding-left: 20px; margin: 10px 0 20px 0;">
+                    <li><strong>One-Time Educational Consult (OTEC):</strong> I modernized paper-based records into a structured electronic tracking database, establishing weekly monitoring protocols that eliminated data gaps, improved client follow-ups, and supported the firm in earning the <strong>Best Educational Consultancy (Ashanti Region)</strong> award in 2025.</li>
+                </ul>
+
+                <h3>Cross-Cultural Coordination & Global Client Support</h3>
+                <p>Navigating international time zones and diverse client expectations requires strategic communication and organization:</p>
+                <ul style="padding-left: 20px; margin: 10px 0;">
+                    <li><strong>International Client Operations (Dreamport Certification):</strong> Managed international CRM pipelines across North America, Europe, Africa, and Asia. Executed multi-country scheduling, strategic follow-ups, and client communication workflows tailored to specific time zones and service standards.</li>
+                </ul>
+            </div>
+
+            <div class="card">
+                <h2>Founder & Systems Advisor — UFAYZ Smart I.T. Solutions</h2>
+                <p style="color: var(--primary-green); font-weight: 600; margin-bottom: 12px;">Tagline: Your Trusted Solution Partner</p>
+                <p>As the founder of <strong>UFAYZ Smart I.T. Solutions</strong>, I created an impact-driven I.T. and business support agency designed around <strong>delegated operations and digital enablement</strong>.</p>
+                <br>
+                <p>By leveraging a team of virtual assistants and technical specialists, I oversee high-level project distribution, task monitoring, and quality assurance without requiring my daily operational involvement. This structure allows the brand to deliver reliable client solutions while maintaining my full availability for primary professional commitments.</p>
+                <br>
+                <h4>Core Services Provided by UFAYZ:</h4>
+                <ul style="padding-left: 20px; margin-top: 10px;">
+                    <li><strong>Digital Workspaces & Finance:</strong> System setup and workflow optimization for Google Workspace, Microsoft 365, QuickBooks Online (QBO), Notion, and CRM tools.</li>
+                    <li><strong>Branding & Visual Assets:</strong> Brand identity design, presentation collateral, and digital media production.</li>
+                    <li><strong>I.T. Capacity Building:</strong> Structuring foundational training programs to improve workplace digital literacy.</li>
+                    <li><strong>UFAYZ Smart Tech Store:</strong> A hardware support arm sourcing and testing reliable laptops with foundational onboarding for clients.</li>
+                </ul>
+            </div>
+
+            <div class="card">
+                <h2>Core Competencies & Toolkit Matrix</h2>
+                <div class="table-responsive">
+                    <table>
+                        <thead>
+                            <tr>
+                                <th>Category</th>
+                                <th>Tools & Capabilities</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr>
+                                <td><strong>Executive & Virtual Support</strong></td>
+                                <td>Google Workspace, Microsoft 365, Notion, Calendly, Time-Zone Scheduling, Executive Correspondence</td>
+                            </tr>
+                            <tr>
+                                <td><strong>Finance & Ledger Tools</strong></td>
+                                <td><strong>QuickBooks Online (QBO) & Desktop</strong> (Invoicing, Expense Tracking, Financial Ledger Management)</td>
+                            </tr>
+                            <tr>
+                                <td><strong>Operations & Supervision</strong></td>
+                                <td>Project Coordination, Recruitment & Training, SOP Development, Logistics & Sales Rider Oversight</td>
+                            </tr>
+                            <tr>
+                                <td><strong>Data Analytics & Management</strong></td>
+                                <td>Data Cleaning, Data Transformation, R, SQL, Tableau, Google Sheets/Excel Reporting, Systems Auditing</td>
+                            </tr>
+                            <tr>
+                                <td><strong>Digital Strategy & Systems</strong></td>
+                                <td>Workflow Automation, Remote Team Delegation, CRM Pipeline Management, Digital Branding Support</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </section>
+
+        <!-- ================= PAGE 3: WORK EXPERIENCE ================= -->
+        <section id="experience" class="page-tab">
+            <div class="card">
+                <h2>Professional Overview</h2>
+                <p>My career is defined by driving operational efficiency, establishing data integrity, managing global client relations, and building digital capabilities within organizations. From piloting regional branch expansions and turning around facility team culture to providing remote executive assistance and founding a tech support agency, I deliver measurable results through structured systems and empathetic leadership.</p>
+            </div>
+
+            <h2 style="margin: 30px 0 20px 0; border-bottom: 2px solid var(--primary-blue); padding-bottom: 8px;">Detailed Career History</h2>
+
+            <!-- Role 1 -->
+            <div class="card">
+                <span class="badge-yellow">2024 – Present</span>
+                <h3>Founder & Solutions Lead</h3>
+                <p style="color: var(--primary-blue); font-weight: 600;">UFAYZ Smart I.T. Solutions | Kumasi & Accra, Ghana</p>
+                <br>
+                <ul style="padding-left: 20px;">
+                    <li><strong>Brand & Business Strategy:</strong> Established an impact-driven I.T. and business support company providing systems setup, digital workflow automation, brand identity creation, and tech consultation for SMEs, professionals, and individuals.</li>
+                    <li><strong>Digital Workspace & Finance Setup:</strong> Design and deploy customized productivity and accounting systems leveraging Google Workspace, Microsoft 365, QuickBooks Online (QBO), Notion, Calendly, and CRM tools to streamline client operations.</li>
+                    <li><strong>Delegated Management & Remote Execution:</strong> Manage an asynchronous service model powered by virtual assistants and tech specialists, overseeing task assignment, quality assurance, and project deadlines without compromising full-time professional commitments.</li>
+                    <li><strong>UFAYZ Smart Tech Store:</strong> Oversee the strategic hardware support arm, sourcing, testing, and delivering reliable laptop hardware paired with personalized onboarding and technical support.</li>
+                </ul>
+            </div>
+
+            <!-- Role 2 -->
+            <div class="card">
+                <span class="badge-yellow">2023 – 2026</span>
+                <h3>Senior Production & Operations Supervisor</h3>
+                <p style="color: #7f8c8d; font-size: 0.9rem;">(Promoted from Operations & Data Entry Specialist)</p>
+                <p style="color: var(--primary-blue); font-weight: 600;">Legendary Foods Limited | Accra & Kumasi, Ghana</p>
+                <br>
+                <ul style="padding-left: 20px;">
+                    <li><strong>Accra Branch Expansion Leadership:</strong> Piloted and coordinated the operational setup, recruitment, and logistics for the major branch expansion in Accra, managing sales riders, fresh product distribution, and facility onboarding in collaboration with main-office executives.</li>
+                    <li><strong>Supervised Autonomy & Staff Independence:</strong> Developed a peer-leadership and "supervised autonomy" training framework that eliminated fear of mistakes, boosting initial operational efficiency by 10% and enabling the team to run the facility independently during a 2-day emergency absence under remote oversight.</li>
+                    <li><strong>Kumasi Facility Culture Turnaround:</strong> Restructured team culture at the primary facility through empathetic coaching and purpose alignment, turning around a disengaged workforce and driving a <strong>20%–30% increase in productivity and morale</strong>.</li>
+                    <li><strong>Data Verification & System Integrity:</strong> Enforced strict data entry, batch handling, and cleaning protocols across operational databases to guarantee high reporting accuracy across inventory and supply chain pipelines.</li>
+                </ul>
+            </div>
+
+            <!-- Role 3 -->
+            <div class="card">
+                <span class="badge-yellow">2014 – 2015 | 2025</span>
+                <h3>Board Advisor & I.T. Consultant</h3>
+                <p style="color: var(--primary-blue); font-weight: 600;">One-Time Educational Consult (OTEC) | Ashanti Region, Ghana</p>
+                <br>
+                <ul style="padding-left: 20px;">
+                    <li><strong>Award-Winning Strategic Guidance (2025):</strong> Provided strategic board-level consultation and digital strategy oversight, directly contributing to the firm winning the <strong>Best Educational Consultancy (Ashanti Region)</strong> award in 2025.</li>
+                    <li><strong>Data System Transformation (2014–2015):</strong> Modernized paper-bound record-keeping systems into structured Google Workspace databases across 6 departments and 2 branches, eliminating data loss and establishing weekly monitoring protocols.</li>
+                    <li><strong>Measurable Operational Results:</strong>
+                        <ul style="padding-left: 20px; margin-top: 6px;">
+                            <li>Achieved an <strong>80% reduction in data loss</strong> through centralized cloud databases.</li>
+                            <li>Improved operational error margins by <strong>30% to 50%</strong> via routine data cleaning.</li>
+                            <li>Boosted converted customer inquiries by <strong>20%</strong> through structured client tracking logs and proactive follow-up workflows.</li>
+                        </ul>
+                    </li>
+                </ul>
+            </div>
+
+            <!-- Role 4 -->
+            <div class="card">
+                <span class="badge-yellow">2017 – 2019</span>
+                <h3>Operations Manager</h3>
+                <p style="color: var(--primary-blue); font-weight: 600;">Rockville Place Limited | Kumasi, Ghana</p>
+                <br>
+                <ul style="padding-left: 20px;">
+                    <li><strong>National Award-Winning Leadership:</strong> Managed daily hospitality and facility operations, leading the team to secure both the <strong>Ashanti Regional</strong> and <strong>National Best Apartment of the Year</strong> awards in 2018.</li>
+                    <li><strong>Team & Facility Supervision:</strong> Oversee staff scheduling, guest services, maintenance coordination, and financial record-keeping, ensuring strict adherence to quality and safety standards.</li>
+                    <li><strong>Customer Service & Retention:</strong> Implemented guest feedback channels and high-touch service workflows that significantly increased repeat bookings and client satisfaction.</li>
+                </ul>
+            </div>
+
+            <!-- Role 5 -->
+            <div class="card">
+                <span class="badge-yellow">2021 – 2023</span>
+                <h3>Independent Travel Consultant & CRM Lead Specialist</h3>
+                <p style="color: var(--primary-blue); font-weight: 600;">Dreamport / International Travel Agency Partner</p>
+                <br>
+                <ul style="padding-left: 20px;">
+                    <li><strong>Global CRM Management:</strong> Managed international client pipelines across North America, Europe, Africa, and Asia using specialized CRM interfaces.</li>
+                    <li><strong>Time-Zone & Communication Strategy:</strong> Executed multi-country scheduling, strategic voicemails, and lead conversion workflows tailored to global time zones and cultural nuances.</li>
+                    <li><strong>High-Volume Client Care:</strong> Resolved complex booking inquiries and handled demanding client situations while maintaining consistently high satisfaction ratings.</li>
+                </ul>
+            </div>
+
+            <!-- Role 6 -->
+            <div class="card">
+                <span class="badge-yellow">2019 – 2022</span>
+                <h3>Retail & Sales Operations Specialist</h3>
+                <p style="color: var(--primary-blue); font-weight: 600;">Independent Tech Hardware & Laptop Retail</p>
+                <br>
+                <ul style="padding-left: 20px;">
+                    <li><strong>B2B & B2C Direct Sales:</strong> Managed direct sales pipelines for high-value technology hardware, laptops, and accessories, maintaining strong sales growth and client retention.</li>
+                    <li><strong>Technical Hardware Advisory:</strong> Consulted clients on optimal hardware specifications based on their academic, professional, or business requirements.</li>
+                </ul>
+            </div>
+
+            <!-- Key Achievements Summary -->
+            <div class="card" style="background: rgba(0, 116, 217, 0.03); border: 2px dashed var(--primary-blue);">
+                <h2>Key Achievements Summary</h2>
+                <ul style="padding-left: 20px; margin-top: 10px;">
+                    <li><strong>National Recognition:</strong> Led operational staff at Rockville Place to win the <strong>National Best Apartment of the Year (2018)</strong>.</li>
+                    <li><strong>Regional Honors:</strong> Contributed board guidance and data systems modernization resulting in the <strong>Best Educational Consultancy in Ashanti Region (2025)</strong>.</li>
+                    <li><strong>Enterprise Expansion:</strong> Successfully executed the operational branch setup for Legendary Foods in Accra, driving team independence and operational stability.</li>
+                    <li><strong>Data Professional Specialization:</strong> Achieved the full <strong>Google Data Analytics Specialist</strong> certification (9-course specialization).</li>
+                </ul>
+            </div>
+        </section>
+
+        <!-- ================= PAGE 4: CASE STUDIES ================= -->
+        <section id="case-studies" class="page-tab">
+            <h2>Deep-Dive Case Studies</h2>
+            <p style="margin-bottom: 24px; color: #5a6a7e;">Detailed breakdowns of real-world operational challenges, strategic interventions, and measurable outcomes.</p>
+
+            <!-- CASE STUDY 1 -->
+            <div class="card">
+                <span class="badge-yellow">CASE STUDY 1</span>
+                <h2>The Accra Branch Launch & "Supervised Autonomy" Leadership Model</h2>
+                <p style="color: var(--primary-blue); font-weight: 600; margin-bottom: 16px;">Branch Expansion, Process Optimization & Remote Leadership | Legendary Foods Limited</p>
+
+                <div class="cs-section">
+                    <div class="cs-title">1. Context & Operational Challenge</div>
+                    <p>When Legendary Foods Limited initiated its expansion into Accra, the new facility required structured operational workflows, local recruitment, and seamless coordination with the main office. However, newly hired production and facility staff initially exhibited high hesitation, fear of making operational mistakes, and heavy reliance on direct supervision, preventing leadership from focusing on external sales networks and distribution logistics.</p>
+                </div>
+
+                <div class="cs-section">
+                    <div class="cs-title">2. Strategic Action & Intervention</div>
+                    <p>To establish operational stability without micro-management, I designed and deployed a human-centered <strong>"Supervised Autonomy" Framework</strong>:</p>
+                    <ul style="padding-left: 20px; margin-top: 8px;">
+                        <li><strong>Psychological Safety Protocol:</strong> Replaced punitive error-handling with immediate root-cause debriefs, encouraging transparent reporting of batch issues and operational gaps.</li>
+                        <li><strong>Structured SOP Onboarding:</strong> Standardized routine daily tasks into digital checklists across inventory receiving, batch preparation, and distribution logs.</li>
+                        <li><strong>Peer-Leadership Assignment:</strong> Designated shift leads among junior staff, giving them primary responsibility for daily handovers and inventory counts.</li>
+                        <li><strong>Phased Delegation Test:</strong> Executed a planned 2-day emergency absence test where staff ran full production and distribution workflows independently under remote messaging support.</li>
+                    </ul>
+                </div>
+
+                <div class="cs-section">
+                    <div class="cs-title">3. Business Impact & Results</div>
+                    <div class="metric-box">
+                        <strong>Result 1: 100% Operational Independence</strong> — Staff successfully executed all production schedules, inventory logs, and facility operations during the 2-day emergency run with zero downtime.
+                    </div>
+                    <div class="metric-box">
+                        <strong>Result 2: 10%+ Throughput Boost</strong> — Eliminating hesitation and waiting time for approvals increased initial daily output by over 10%.
+                    </div>
+                    <div class="metric-box">
+                        <strong>Result 3: Scalable Branch Model</strong> — Established a repeatable branch launch framework now used for staff onboarding across facilities.
+                    </div>
+                </div>
+            </div>
+
+            <!-- CASE STUDY 2 -->
+            <div class="card">
+                <span class="badge-yellow">CASE STUDY 2</span>
+                {"\n"}<h2>OTEC Enterprise Digital Transformation & Data Loss Elimination</h2>
+                <p style="color: var(--primary-blue); font-weight: 600; margin-bottom: 16px;">Cloud Modernization, Quality Auditing & Client Retention | One-Time Educational Consult</p>
+
+                <div class="cs-section">
+                    <div class="cs-title">1. Context & Operational Challenge</div>
+                    <p>One-Time Educational Consult (OTEC) relied heavily on manual paper-bound registers and disconnected offline spreadsheets across 6 departments and 2 branches. This lack of centralized data resulted in frequent client record losses, untracked student consultation leads, delayed follow-ups, and a high error margin in departmental reporting.</p>
+                </div>
+
+                <div class="cs-section">
+                    <div class="cs-title">2. Strategic Action & Intervention</div>
+                    <p>I spearheaded a comprehensive, multi-departmental digital transformation project:</p>
+                    <ul style="padding-left: 20px; margin-top: 8px;">
+                        <li><strong>Paper-to-Cloud Migration:</strong> Built structured Google Workspace cloud databases replacing paper registers across all 6 departments and branch locations.</li>
+                        <li><strong>Standardized Intake Logging:</strong> Implemented single-point digital entry forms for client inquiries, recording contact details, consultation history, and follow-up schedules.</li>
+                        <li><strong>Weekly Data Quality Auditing:</strong> Instituted routine weekly monitoring protocols to audit record completeness, resolve duplicate entries, and verify data integrity.</li>
+                        <li><strong>Board Alignment (2025):</strong> Provided continuous strategic advisory to board leadership to align operations with regional service quality standards.</li>
+                    </ul>
+                </div>
+
+                <div class="cs-section">
+                    <div class="cs-title">3. Business Impact & Results</div>
+                    <div class="metric-box">
+                        <strong>Result 1: 80% Reduction in Data Loss</strong> — Centralizing records on cloud databases virtually eliminated misplaced student and client files.
+                    </div>
+                    <div class="metric-box">
+                        <strong>Result 2: 30%–50% Error Margin Improvement</strong> — Weekly data auditing significantly reduced reporting discrepancies and administrative mistakes.
+                    </div>
+                    <div class="metric-box">
+                        <strong>Result 3: 20% Increase in Converted Leads</strong> — Structured follow-up logs ensured no client inquiries were dropped, boosting enrollment conversions.
+                    </div>
+                    <div class="metric-box">
+                        <strong>Result 4: Regional Recognition</strong> — Operational improvements directly contributed to OTEC winning the <strong>Best Educational Consultancy (Ashanti Region)</strong> award in 2025.
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ================= PAGE 5: CERTIFICATIONS & SKILLS ================= -->
+        <section id="skills" class="page-tab">
+            <div class="card">
+                <h2>Professional Certifications</h2>
+                <br>
+                <div style="margin-bottom: 20px;">
+                    <h3>Google Data Analytics Specialist</h3>
+                    <p style="color: var(--primary-green); font-weight: 600;">Google Specialization (9-Course Track)</p>
+                    <p>Comprehensive specialization covering data collection, data transformation, SQL querying, R programming, data visualization (Tableau), and data-driven decision-making.</p>
+                </div>
+
+                <div style="margin-bottom: 20px;">
+                    <h3>Strategic Communication & Leadership</h3>
+                    <p style="color: var(--primary-green); font-weight: 600;">European Business University (EBU), Luxembourg</p>
+                    <p>Advanced training in corporate communication strategies, cross-cultural team alignment, and executive messaging.</p>
+                </div>
+
+                <div style="margin-bottom: 20px;">
+                    <h3>Entrepreneurship & Business Management</h3>
+                    <p style="color: var(--primary-green); font-weight: 600;">European Business University (EBU), Luxembourg</p>
+                    <p>Focus on business operations, resource allocation, business model design, and strategic scaling.</p>
+                </div>
+
+                <div style="margin-bottom: 20px;">
+                    <h3>Customer Service & Client Experience Diploma</h3>
+                    <p style="color: var(--primary-green); font-weight: 600;">Alison</p>
+                    <p>Professional diploma in high-touch customer support, conflict resolution, client retention strategies, and service quality control.</p>
+                </div>
+
+                <div>
+                    <h3>Independent Travel Consultancy & CRM Lead Management</h3>
+                    <p style="color: var(--primary-green); font-weight: 600;">Dreamport Certification</p>
+                    <p>Certified in international client relationship management, time-zone alignment, asynchronous client communication, and global lead conversion workflows.</p>
+                </div>
+            </div>
+
+            <h2 style="margin: 30px 0 20px 0; border-bottom: 2px solid var(--primary-blue); padding-bottom: 8px;">Technical Toolstack & Workspace Proficiency</h2>
+
+            <div class="grid-2">
+                <div class="card">
+                    <h3>1. Executive Productivity & Workspaces</h3>
+                    <ul style="padding-left: 20px; line-height: 1.8;">
+                        <li><strong>Google Workspace:</strong> Advanced administration of Gmail, Calendar, Drive, Docs, Sheets, Slides, Forms, Meet, and Chat.</li>
+                        <li><strong>Microsoft 365:</strong> Proficiency in Outlook, Teams, Excel (Advanced), Word, PowerPoint, and OneDrive.</li>
+                        <li><strong>Scheduling & Systems:</strong> Calendly, Notion, Zoom, Slack, and digital workspace setup.</li>
+                    </ul>
+                </div>
+
+                <div class="card">
+                    <h3>2. Data Analytics, Finance & BI</h3>
+                    <ul style="padding-left: 20px; line-height: 1.8;">
+                        <li><strong>Financial & Bookkeeping:</strong> QuickBooks Online (QBO) & QuickBooks Desktop (Invoicing, Ledger Management, Expense Tracking).</li>
+                        <li><strong>Querying & Languages:</strong> SQL, R, Advanced Excel Formulas.</li>
+                        <li><strong>Visualization & Dashboards:</strong> Tableau, Google Sheets Dashboards, Data Cleansing, Data Integrity Auditing.</li>
+                        <li><strong>Database Systems:</strong> Relational database design and electronic record tracking.</li>
+                    </ul>
+                </div>
+
+                <div class="card">
+                    <h3>3. Marketing, Branding & Creative</h3>
+                    <ul style="padding-left: 20px; line-height: 1.8;">
+                        <li><strong>Visual Assets:</strong> Canva, Brand Identity Collateral Design, Presentation Assets.</li>
+                        <li><strong>Media Production:</strong> Animated Marketing Video Creation, Promotional Ad Videos.</li>
+                        <li><strong>Outreach & Admin:</strong> Mailchimp, Digital Content Management, Social Media Administration.</li>
+                    </ul>
+                </div>
+
+                <div class="card">
+                    <h3>4. Core Operational Competencies</h3>
+                    <ul style="padding-left: 20px; line-height: 1.8;">
+                        <li><strong>Operations & Systems:</strong> SOP Development, Branch Launch Execution, Inventory Batch Management, Process Automation.</li>
+                        <li><strong>Executive Support:</strong> Cross-Time-Zone Scheduling, Multi-country Calendar Coordination, Strategic Correspondence.</li>
+                        <li><strong>Team Leadership:</strong> Psychological Safety Frameworks, "Supervised Autonomy" Training, Recruitment & Onboarding.</li>
+                    </ul>
+                </div>
+            </div>
+        </section>
+
+        <!-- ================= PAGE 6: CONTACT ================= -->
+        <section id="contact" class="page-tab">
+            <div class="card" style="max-width: 800px; margin: 0 auto;">
+                <span class="badge-yellow">Get In Touch</span>
+                <h2>Let’s Build Something Great Together</h2>
+                <p>Whether you are seeking a dedicated <strong>Remote Executive Assistant</strong>, a structured <strong>Operations Specialist</strong> to streamline your workflows, or a <strong>Systems Partner</strong> through <strong>UFAYZ Smart I.T. Solutions</strong>, I am ready to bring clarity, efficiency, and data-driven results to your team.</p>
+
+                <div style="background: var(--neutral-bg); padding: 24px; border-radius: 8px; margin: 24px 0; border-left: 4px solid var(--primary-green);">
+                    <h3 style="margin-bottom: 12px;">Direct Contact Details</h3>
+                    <p><strong>Primary Email:</strong> <a href="mailto:ufayzsmartsolutions@gmail.com">ufayzsmartsolutions@gmail.com</a></p>
+                    <p><strong>WhatsApp / Direct Call:</strong> +233 24 362 7554 / +233 50 779 7907</p>
+                    <p><strong>Location:</strong> Accra / Kumasi, Ghana <em>(Fully equipped for international remote roles across US, UK, EU, and global time zones)</em></p>
+                    <p><strong>Business Brand:</strong> UFAYZ Smart I.T. Solutions</p>
+                </div>
+
+                <div style="text-align: center; margin-top: 20px;">
+                    <a href="mailto:ufayzsmartsolutions@gmail.com" class="btn btn-primary" style="font-size: 1.1rem; padding: 14px 32px;">Send an Email Now</a>
+                </div>
+            </div>
+        </section>
+
+    </div>
+
+    <!-- FOOTER -->
+    <footer>
+        <div class="container footer-flex">
+            <div>
+                <p>&copy; 2026 Umar Farouk Abass Yikinsah Zindajua. All Rights Reserved.</p>
+                <p style="font-size: 0.85rem; color: #a0aec0;">Powered by <strong>UFAYZ Smart I.T. Solutions</strong></p>
+            </div>
+            <div>
+                <a onclick="showTab('home')">Home</a> | 
+                <a onclick="showTab('about')">About</a> | 
+                <a onclick="showTab('experience')">Experience</a> | 
+                <a onclick="showTab('case-studies')">Case Studies</a> | 
+                <a onclick="showTab('contact')">Contact</a>
+            </div>
+        </div>
+    </footer>
+
+    <!-- INTERACTIVE TAB JAVASCRIPT -->
+    <script>
+        function showTab(tabId) {
+            // Hide all tabs
+            const tabs = document.querySelectorAll('.page-tab');
+            tabs.forEach(tab => tab.classList.remove('active-tab'));
+
+            // Deactivate all nav links
+            const navLinks = document.querySelectorAll('.nav-links a');
+            navLinks.forEach(link => link.classList.remove('active'));
+
+            // Show selected tab
+            document.getElementById(tabId).classList.add('active-tab');
+
+            // Highlight selected nav link
+            const activeNav = document.getElementById('nav-' + tabId);
+            if (activeNav) {
+                activeNav.classList.add('active');
+            }
+
+            // Smooth scroll to top of content
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        }
+    </script>
+</body>
+</html>
